@@ -6,6 +6,10 @@ Optional extra-credit project: install/run an AI-assisted database design agent 
 
 - Adrienne Machu
 
+## GitHub
+
+https://github.com/adriennemachu/COMP3090-Team05
+
 ## Confirmation (Part 1)
 
 We successfully installed and ran the agent in **Demo Mode** (no LLM API key required) using the supplied university library example. The run produced:
