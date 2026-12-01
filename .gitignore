@@ -7,4 +7,4 @@ __pycache__/
 .env
 *.key
 .DS_Store
-submission/*.zip
+# submission zip is intentionally tracked for Canvas download
