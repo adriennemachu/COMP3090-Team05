@@ -1,0 +1,32 @@
+3NF Analysis for relation StudentCourse
+Attributes: {AdvisorID, AdvisorName, CourseID, Grade, StudentID, StudentName}
+Candidate keys: {CourseID, StudentID}
+Prime attributes: {CourseID, StudentID}
+
+Result: NOT in 3NF — 3 violation(s) found:
+  • Violation: {StudentID} → {AdvisorID} — determinant {StudentID} is not a superkey and dependent 'AdvisorID' is non-prime (transitive/partial dependency).
+  • Violation: {StudentID} → {StudentName} — determinant {StudentID} is not a superkey and dependent 'StudentName' is non-prime (transitive/partial dependency).
+  • Violation: {AdvisorID} → {AdvisorName} — determinant {AdvisorID} is not a superkey and dependent 'AdvisorName' is non-prime (transitive/partial dependency).
+
+3NF Decomposition of StudentCourse
+Original attributes: {AdvisorID, AdvisorName, CourseID, Grade, StudentID, StudentName}
+
+Minimal cover Fc:
+  {StudentID} → {AdvisorID}
+  {StudentID} → {StudentName}
+  {AdvisorID} → {AdvisorName}
+  {CourseID, StudentID} → {Grade}
+
+Decomposed into 3 relation(s):
+  R1 = StudentCourse_R1({AdvisorID, StudentID, StudentName})  keys={StudentID}
+       {StudentID} → {AdvisorID}
+       {StudentID} → {StudentName}
+  R2 = StudentCourse_R2({AdvisorID, AdvisorName})  keys={AdvisorID}
+       {AdvisorID} → {AdvisorName}
+  R3 = StudentCourse_R3({CourseID, Grade, StudentID})  keys={CourseID, StudentID}
+       {CourseID, StudentID} → {Grade}
+
+Functional dependency preservation: YES — Fc is preserved.
+
+Verification: every decomposed relation satisfies 3NF.
+FD preservation: YES

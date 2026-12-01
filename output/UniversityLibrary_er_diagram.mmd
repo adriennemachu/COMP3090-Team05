@@ -1,0 +1,25 @@
+erDiagram
+    Book {
+        varchar2 ISBN PK
+        varchar2 Title
+        number PubYear
+        varchar2 Publisher
+    }
+    Author {
+        number AuthorID PK
+        varchar2 Name
+        varchar2 Nationality
+    }
+    Member {
+        number MemberID PK
+        varchar2 Name
+        varchar2 Email
+        date MembershipDate
+    }
+    Category {
+        number CategoryID PK
+        varchar2 CategoryName
+    }
+    Author }o--o{ Book : "Writes"
+    Member }o--o{ Book : "Borrows"
+    Book }o--|| Category : "BelongsTo"

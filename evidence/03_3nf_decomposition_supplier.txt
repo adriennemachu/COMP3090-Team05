@@ -1,0 +1,42 @@
+========================================================================
+Part 2 / Step 2 — 3NF Decomposition
+========================================================================
+Example: Classic supplier-parts relation with partial and transitive dependencies (not in 2NF/3NF).
+
+--- Before decomposition ---
+3NF Analysis for relation SupplierParts
+Attributes: {City, Pno, Qty, Sname, Sno, Status}
+Candidate keys: {Pno, Sno}
+Prime attributes: {Pno, Sno}
+
+Result: NOT in 3NF — 4 violation(s) found:
+  • Violation: {Sno} → {Status} — determinant {Sno} is not a superkey and dependent 'Status' is non-prime (transitive/partial dependency).
+  • Violation: {Sno} → {Sname} — determinant {Sno} is not a superkey and dependent 'Sname' is non-prime (transitive/partial dependency).
+  • Violation: {Sno} → {City} — determinant {Sno} is not a superkey and dependent 'City' is non-prime (transitive/partial dependency).
+  • Violation: {City} → {Status} — determinant {City} is not a superkey and dependent 'Status' is non-prime (transitive/partial dependency).
+
+--- After decomposition ---
+3NF Decomposition of SupplierParts
+Original attributes: {City, Pno, Qty, Sname, Sno, Status}
+
+Minimal cover Fc:
+  {Sno} → {Sname}
+  {Sno} → {City}
+  {City} → {Status}
+  {Pno, Sno} → {Qty}
+
+Decomposed into 3 relation(s):
+  R1 = SupplierParts_R1({City, Sname, Sno})  keys={Sno}
+       {Sno} → {Sname}
+       {Sno} → {City}
+  R2 = SupplierParts_R2({City, Status})  keys={City}
+       {City} → {Status}
+  R3 = SupplierParts_R3({Pno, Qty, Sno})  keys={Pno, Sno}
+       {Pno, Sno} → {Qty}
+
+Functional dependency preservation: YES — Fc is preserved.
+
+Verification: every decomposed relation satisfies 3NF.
+FD preservation: original minimal cover is preserved.
+
+Saved: output/SupplierParts_3nf_decomposition.txt

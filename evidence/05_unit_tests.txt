@@ -1,0 +1,14 @@
+test_already_3nf (tests.test_3nf.TestAnalyze3NF.test_already_3nf) ... ok
+test_detects_transitive_dependency (tests.test_3nf.TestAnalyze3NF.test_detects_transitive_dependency) ... ok
+test_supplier_parts_not_3nf (tests.test_3nf.TestAnalyze3NF.test_supplier_parts_not_3nf) ... ok
+test_attribute_closure (tests.test_3nf.TestClosureAndCover.test_attribute_closure) ... ok
+test_minimal_cover_splits_and_removes_redundant (tests.test_3nf.TestClosureAndCover.test_minimal_cover_splits_and_removes_redundant) ... ok
+test_already_3nf_stays_single_or_equivalent (tests.test_3nf.TestDecompose3NF.test_already_3nf_stays_single_or_equivalent) ... ok
+test_student_decomposition (tests.test_3nf.TestDecompose3NF.test_student_decomposition) ... ok
+test_supplier_decomposition_is_3nf_and_preserves_fds (tests.test_3nf.TestDecompose3NF.test_supplier_decomposition_is_3nf_and_preserves_fds) ... ok
+test_demo_pipeline_generates_expected_artifacts (tests.test_3nf.TestPipelineDemo.test_demo_pipeline_generates_expected_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+OK

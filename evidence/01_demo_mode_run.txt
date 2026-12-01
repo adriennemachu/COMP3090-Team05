@@ -1,0 +1,18 @@
+========================================================================
+AI Database Design Agent — Demo Mode
+========================================================================
+Using the instructor-supplied university library example.
+No LLM API key required.
+
+Mode: demo
+E-R model: UniversityLibrary
+
+Generated files:
+  [requirements] output/UniversityLibrary_requirements.txt
+  [er_text] output/UniversityLibrary_er_model.txt
+  [er_mermaid] output/UniversityLibrary_er_diagram.mmd
+  [schema] output/UniversityLibrary_relational_schema.txt
+  [ddl] output/UniversityLibrary_oracle_ddl.sql
+  [report] output/UniversityLibrary_full_report.txt
+
+Demo run completed successfully.

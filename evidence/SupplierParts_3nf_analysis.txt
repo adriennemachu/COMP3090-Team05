@@ -1,0 +1,10 @@
+3NF Analysis for relation SupplierParts
+Attributes: {City, Pno, Qty, Sname, Sno, Status}
+Candidate keys: {Pno, Sno}
+Prime attributes: {Pno, Sno}
+
+Result: NOT in 3NF — 4 violation(s) found:
+  • Violation: {Sno} → {City} — determinant {Sno} is not a superkey and dependent 'City' is non-prime (transitive/partial dependency).
+  • Violation: {Sno} → {Status} — determinant {Sno} is not a superkey and dependent 'Status' is non-prime (transitive/partial dependency).
+  • Violation: {Sno} → {Sname} — determinant {Sno} is not a superkey and dependent 'Sname' is non-prime (transitive/partial dependency).
+  • Violation: {City} → {Status} — determinant {City} is not a superkey and dependent 'Status' is non-prime (transitive/partial dependency).

@@ -1,0 +1,6 @@
+# AI Database Design Agent
+# Python 3.11+ required. No paid LLM API needed for Demo Mode.
+
+# Optional (only if using live LLM mode with an API key):
+# openai>=1.0.0
+# python-dotenv>=1.0.0

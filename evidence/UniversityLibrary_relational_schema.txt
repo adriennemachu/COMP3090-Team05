@@ -1,0 +1,25 @@
+Relational Schema: UniversityLibrary
+=====================================
+
+Book(ISBN, Title, PubYear, Publisher, Category_CategoryID)
+  Primary Key: {ISBN}
+  Foreign Key: Category_CategoryID → Category(CategoryID)
+
+Author(AuthorID, Name, Nationality)
+  Primary Key: {AuthorID}
+
+Member(MemberID, Name, Email, MembershipDate)
+  Primary Key: {MemberID}
+
+Category(CategoryID, CategoryName)
+  Primary Key: {CategoryID}
+
+Writes(Author_AuthorID, Book_ISBN)
+  Primary Key: {Author_AuthorID, Book_ISBN}
+  Foreign Key: Author_AuthorID → Author(AuthorID)
+  Foreign Key: Book_ISBN → Book(ISBN)
+
+Borrows(Member_MemberID, Book_ISBN, LoanDate, DueDate)
+  Primary Key: {Member_MemberID, Book_ISBN}
+  Foreign Key: Member_MemberID → Member(MemberID)
+  Foreign Key: Book_ISBN → Book(ISBN)

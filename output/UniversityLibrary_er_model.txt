@@ -1,0 +1,42 @@
+E-R Model: UniversityLibrary
+===========================
+
+ENTITIES
+--------
+* Book  [PK: ISBN]
+    - ISBN: VARCHAR2(20) (PK)
+    - Title: VARCHAR2(200)
+    - PubYear: NUMBER(4)
+    - Publisher: VARCHAR2(100)
+
+* Author  [PK: AuthorID]
+    - AuthorID: NUMBER (PK)
+    - Name: VARCHAR2(100)
+    - Nationality: VARCHAR2(50)
+
+* Member  [PK: MemberID]
+    - MemberID: NUMBER (PK)
+    - Name: VARCHAR2(100)
+    - Email: VARCHAR2(150)
+    - MembershipDate: DATE
+
+* Category  [PK: CategoryID]
+    - CategoryID: NUMBER (PK)
+    - CategoryName: VARCHAR2(100)
+
+RELATIONSHIPS
+-------------
+* Writes (N:M): Author — Book
+    Authors write books (many-to-many).
+
+* Borrows (N:M): Member — Book
+    Members borrow books; loan attributes on the relationship.
+    - LoanDate: DATE
+    - DueDate: DATE
+
+* BelongsTo (N:1): Book — Category
+    Each book belongs to one category.
+
+NOTES
+-----
+Demo Mode scenario: university library (no LLM call).

@@ -1,0 +1,13 @@
+Design a database for a university library system.
+
+Requirements:
+- The library stores information about books. Each book has an ISBN, title,
+  publication year, and publisher name.
+- Authors write books. Each author has an author ID, name, and nationality.
+  A book may have multiple authors, and an author may write multiple books.
+- Members borrow books. Each member has a member ID, name, email, and
+  membership date.
+- Each loan records which member borrowed which book copy, the loan date,
+  and the due date. A book may be borrowed by many members over time, and
+  a member may borrow many books.
+- Each book belongs to one category (category ID and category name).
